@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this result and its release version."
+title: "The sharp visibility-to-perimeter ratio for simple pentagons"
+type: software
+authors:
+  - family-names: "Zermeño"
+    given-names: "Gustavo"
+version: "1.0.0"
+date-released: 2026-11-30
+url: "https://github.com/Gus1403/math-results/tree/main/results/pentagon-visibility"
+abstract: "A sharp visibility-to-perimeter supremum for all positive-area simple pentagons, with a Lean formalization and reproducible checks. AI assistance is disclosed in CONTRIBUTIONS.md."

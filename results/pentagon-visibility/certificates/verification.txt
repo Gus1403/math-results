@@ -1,0 +1,33 @@
+Release verification: 2026-11-30
+Command: bash scripts/verify.sh
+Observed exit status: 0
+Fresh project directory; pinned public dependencies and mathlib cache fetched by Lake.
+
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Lake version 5.0.0-src+d8b1897 (Lean version 4.33.0)
+
+Build completed successfully (8884 jobs).
+Pentagon.strict_bound: propext, Classical.choice, Quot.sound
+Pentagon.sharpness: propext, Classical.choice, Quot.sound
+Pentagon.pentagon_optimum: propext, Classical.choice, Quot.sound
+Pentagon.pentagon_isLUB: propext, Classical.choice, Quot.sound
+Pentagon.supremum_eq: propext, Classical.choice, Quot.sound
+Pentagon.nonattainment: propext, Classical.choice, Quot.sound
+
+All six headline declarations report only standard foundations.
+'IndependentAudit.raw_bound_and_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 35 project Lean files for proof placeholders and added axioms.
+Nakano kernel vertices [(0, -4620), (19800, -990), (22176, 0), (19800, 990), (0, 4620)]
+areas (K,F,C) 113430240 115259760 115615500 perimeters (F,C) 58212 56980
+R = 186/185; compressed limit = 1612/1575
+Baker Proposition 6.1: four rational quadrilateral checks passed
+trapezoid checks: 72 exact centered and offset examples on both sides of the kernel transition and at equality
+triangle grid 1/12: 11352 simple general-position cycles; max 1300/1441; by reflex count {2: 5676, 1: 5676}
+Stationary root isolated. 1.02607839496396672081059478049965909113095706960274904612039216 < alpha < 1.02607839496396672081059478049965909113095706960274904612039217.
+Rational example: G = 213327/220033 ; best compressed limit = 9030843/8801320
+Genuine pentagon, y scaled by 1/10^10: 1.0260782472 < R < 9030843/8801320.
+triangle side length 9
+simple pentagons checked 5928
+directions with positive extra variation 9048
+largest projected objective 1
+largest among nonconvex examples 8/9 ((0, 0), (4, 1), (9, 0), (0, 9), (0, 1))

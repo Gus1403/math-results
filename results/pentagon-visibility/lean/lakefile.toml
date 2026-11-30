@@ -1,0 +1,11 @@
+name = "pentagon"
+version = "0.1.0"
+defaultTargets = ["Pentagon"]
+
+[[require]]
+name = "MathLab"
+git = "https://github.com/SilverAsh7/p5-kernel-deficit-lean.git"
+rev = "e62a622ed1ff1a70f4a10a860b4088ee35ee6b68"
+
+[[lean_lib]]
+name = "Pentagon"

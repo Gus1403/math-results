@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.90in,right=.90in,top=.75in,bottom=.80in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{203645}
+\definecolor{teal}{HTML}{17736D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The sharp visibility-to-perimeter ratio for simple pentagons},pdfauthor={Gustavo Zermeno}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par{\sffamily\bfseries\LARGE\color{ink}#1}\par\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\smallhead}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diff}{\,dx}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=#2\linewidth]{#1}\end{center}}
+\raggedbottom
+\begin{document}
+{\sffamily\small\color{teal} PREPRINT v1 \hfill 30 NOVEMBER 2026}\par
+\medskip
+{\sffamily Gustavo Zerme\~no}\par
+\head{The sharp visibility-to-perimeter ratio\\for simple pentagons}
+
+For a closed simple polygonal region \(F\), its kernel \(K\) consists of all \(z\in F\) from which every \(p\in F\) is visible: the entire segment \([z,p]\) lies in \(F\). Its convex hull \(C\) fills all the indentations. Write \(G=|K|/|F|\), where bars denote area, and set
+\[
+ R(F)=G\,\frac{\Per(F)}{\Per(C)}.
+\]
+A convex pentagon scores one. Cutting a notch lengthens the boundary, while some interior points lose their view around the corner. The example below shows how the two effects can raise the score.
+
+\subhead{Theorem \quad Exact pentagon supremum}
+Let \(c=\sqrt2-1\), and let \(d_*\) be the unique positive root of
+\[
+ d^3+3cd^2+(4c-3c^2)d-c^3=0.
+\]
+Over all simple pentagons of positive area, the exact supremum is
+\[
+ \boxed{\displaystyle M_5=(1+d_*)\left(1-\frac{2d_*^2}{(c+d_*)^2}\right)
+ =1.02607839496396672081\ldots .}
+\]
+No such pentagon attains \(M_5\). An explicit sequence approaches it. The proof splits by hull size, including polygons with two reflex vertices. Only after that split does a symmetric family suffice.
+
+\subhead{A worked example \quad Known}
+Nakano's pentagon has vertices \((0,4620),(0,-4620),(23100,-385),(22176,0),(23100,385)\) in counterclockwise order. For each oriented edge \(AB\), retain the points \(z\) with \(\det(B-A,z-A)\ge0\). The five closed half-planes intersect in the green region below. Its new corners are \((19800,\pm990)\); the tip and the two left endpoints are its other corners.
+\fig{figures/nakano.png}{.86}
+The shoelace formula gives \((|K|,|F|,|C|)=(113430240,115259760,115615500)\). Edge lengths give \((\Per(F),\Per(C))=(58212,56980)\). Thus \(G=62/63\), \(\Per(C)/\Per(F)=185/189\), and \(R=186/185\). Dividing every ordinate by \(k\) preserves \(G\). As \(k\to\infty\), the two perimeters tend to \(48048\) and \(46200\), so \(R\to1612/1575\). \href{https://arxiv.org/html/2606.05052v2#S4}{Nakano, §§4, 7 and Appendix B.}
+
+\newpage
+\head{1 \quad Replace perimeter by backtracking}
+\smallhead{Known reduction.}
+Project onto a unit vector \(u\). Write \(N_F(u)=\sum_e|e\cdot u|\) for the sum along all boundary edges. A convex boundary travels from its leftmost projection to its rightmost and back, so \(N_C(u)=2W(u)\), twice its projected width. Put \(\Phi_u(F)=G N_F(u)/N_C(u)\).
+
+Because \(\int_{S^1}|e\cdot u|\,du=4|e|\), the Euclidean score is a weighted average,
+\[
+ R(F)=\frac{\int_{S^1}N_C(u)\Phi_u(F)\,du}{\int_{S^1}N_C(u)\,du}
+ \le \max_u\Phi_u(F).
+\]
+Conversely, compress the direction perpendicular to \(u\) by a factor \(\epsilon>0\). Every transformed edge length tends to \(|e\cdot u|\) as \(\epsilon\downarrow0\). Invertible affine maps preserve visibility, scale both areas by the same determinant, and carry hull to hull. The transformed pentagons are simple and \(R\to\Phi_u(F)\). Thus the pentagon supremum equals \(\sup_F\max_u\Phi_u(F)\). \href{https://arxiv.org/html/2608.25057#S9}{Baker, Propositions 9.1--9.3.}
+
+\smallhead{Only hull normals are needed.}
+Draw rays along the normals to hull edges and their negatives. Between successive rays \(r,s\), the two supporting vertices can be fixed; \(N_C\) is linear on that closed cone. For \(u=ar+bs\), \(a,b\ge0\), subadditivity gives \(N_F(u)\le aN_F(r)+bN_F(s)\). Divide by \(aN_C(r)+bN_C(s)>0\). The larger endpoint quotient bounds the interior. This applies even where a polygon edge changes the sign of its projection inside the cone.
+
+\subhead{2 \quad The triangular-hull case}
+Fix a hull normal, make its projection the horizontal coordinate, and put the hull vertices at \(A=(0,0), B=(1,0), C_0=(0,1)\). Such coordinates are affine: take the normalized projection and the barycentric coordinate at \(C_0\). Write \(H=1/2\) for hull area, \(a=|F|/H,\ b=|K|/H\). Nakano's proved area inequality \(G\le a\) gives \(G^2\le b\), since \(b=Ga\). The hull cap \(x\ge t\) has relative area \((1-t)^2\). Thus if the kernel lies in that cap, \(G\le1-t\). \href{https://arxiv.org/html/2606.05052v2#S2}{Nakano, Theorem 1(i).}
+
+A line crossing four edge interiors away from all vertices cuts the region into two disjoint intervals. No point of that line sees both intervals along the line. For completeness, any two guards see each other, and every point between them sees the region: for any target, the triangle spanned by the two guards and the target lies in the region by visibility from one guard to the segment joining the other to the target. Thus the kernel is convex. Its projection is an interval. If it met both sides of an open band of four-crossing sections, the interval would contain a generic level in that band, an impossibility. A positive-area kernel cannot project to one of the finitely many exceptional levels alone.
+
+The three hull vertices occur in boundary order. The other two vertices are inserted on the three chains joining them. If each of \(AB,BC_0\) has at most one insertion, both are monotone in \(x\). On \(C_0A\), let \(d\) be the greatest abscissa, zero if there is no insertion. With at most two insertions, that chain travels total horizontal distance \(2d\). Hence \(N_F/N_C=1+d\). If \(d>0\), every generic line \(0<x<d\) has four crossings. The kernel has area only in \(x\ge d\); therefore \(\Phi_u\le(1+d)(1-d)\le1\). If \(d=0\), \(\Phi_u=G\le1\).
+
+\newpage
+\head{The two-vertex detour}
+The remaining placement has both vertices on one of the slant chains. The affine map \((x,y)\mapsto(x,1-x-y)\) followed by reversal of the traversal exchanges the two possibilities. Use the order \(A,X,Y,B,C_0\), where \(X=(p,h)\) and \(Y=(q,k)\). For \(p\le q\) the multiplier is one. Otherwise put \(d=p-q>0\). The horizontal multiplier is \(1+d\). A generic line \(q<x<p\) crosses four edges, so the kernel lies on the left or on the right. Both possibilities occur.
+\fig{figures/triangular.png}{.86}
+On the right, the cap estimate gives \(G\le1-p\le1-d\). On the left, assume positive kernel area and set
+\[
+ \lambda=\frac{k}{1-q},\qquad L=-\lambda-\frac{h-k}{d}.
+\]
+The inward half-plane of \(YB\) puts each guard above \(y=\lambda(1-x)\). That of \(XY\) puts it below a line higher by \(L(q-x)\) for \(x\le q\). Consequently \(L>0\). Also \(0\le\lambda\le1\), and \(h=\lambda(1-p)-dL\ge0\). Two elementary area estimates give
+\[
+ b\le\min\!\left\{1-\lambda,\ \frac{\lambda(1-p)q^2}{d}\right\}.
+\]
+The first is the relative hull area above \(YB\). For the second, integrate the gap \(L(q-x)\) from 0 to \(q\), divide by \(H=1/2\), and use \(L\le\lambda(1-p)/d\). Shoelace gives
+\[
+ a=1-(1-p)k-qh=1-\lambda(1-p)+qdL .
+\]
+If \(\lambda\ge d/(p+d)\), then \((1+d)b\le(1+d)(1-\lambda)\le 1-\lambda(1-p)\le a\).
+For \(\lambda\le d/(p+d)\), use \((1+d)(1-p)q^2\le p\) (since \(d\le p\) and \(q^2\le p\)). Then
+\[
+ (1+d)b\le\lambda p/d\le1-\lambda\le a.
+\]
+Thus \(\Phi_u=(1+d)b/a\le1\) in both branches. This exhausts all placements at all three hull normals. Every triangular-hull pentagon has \(R\le1\).
+
+\smallhead{Why this case matters.}
+Reflecting a notch to make it symmetric would miss the two distinct guard locations in the drawings. The line-segment test, the two available half-planes, and the cap estimate work on either side.
+
+\newpage
+\head{3 \quad An oblique indentation in a convex hull}
+A five-vertex hull is convex and scores one. With four extreme vertices the remaining vertex \(P\) replaces the hull edge \(AB\) by \(APB\), leaving precisely the triangular indentation \(ABP\) up to boundary sets. Hull vertices appear cyclically on a simple boundary: disjoint arcs in a disk cannot connect alternating boundary endpoints. The following estimate works for a single triangular indentation in any convex polygonal hull \(Q\).
+
+Fix a direction and call its coordinate \(x\). The gain beyond \(2W\) is exactly twice the distance of \(x_P\) from the interval with endpoints \(x_A,x_B\). If the extra vertex lies on the hull boundary, simplicity forces it onto the traversed hull edge: the interiors of other hull edges belong to the boundary traversal, and a second visit to one of them violates simplicity. A straight subdivision has zero gain. For a genuine pocket the tip is interior, and lies strictly below the maximum support in every nonzero direction. If that distance vanishes, \(\Phi\le1\). Otherwise reflect and relabel to have \(x_A\le b=x_B<p=x_P\). The multiplier is \(1+(p-b)/W\). The two notch half-planes confine the guards to
+\[
+ P+\{s(P-A)+t(P-B):s,t\ge0\}\subseteq\{x\ge p\}.
+\]
+\fig{figures/reduction.png}{.90}
+Clip to \(x\ge b\), keeping every guard and weakly decreasing polygon area. Rescale \([b,\max_Q x]\) to \([0,1]\). The new depth \(d=(p-b)/(\max_Q x-b)\) satisfies \(0<d<1\), and \(1+d\) bounds the old multiplier. Rescale the vertical axis to make the clipped hull's initial section length one. The clipped indentation is a triangle with vertical mouth of length \(0<m\le1\). If the original mouth was oblique, the cut meets the side \(AP\) and the endpoint \(B\).
+
+Write \(H(x)\) for the section length of the clipped hull. It is concave, with \(H(0)=1\) and \(H(1)\ge0\). The clipped polygon has area \(\int_0^1H\diff-md/2\). For \(x\ge d\) the guard cone has width \(m(x/d-1)\). Its intersection with the hull has width at most the smaller of the two widths. Replacing \(m\) by one increases this numerator bound and decreases the denominator. The latter stays positive since \(H(x)\ge1-x\).
+
+Let \(T(x)=1+(2\int_0^1H\diff-2)x\), the affine width with the same initial value and integral. It ends at \(T(1)\ge0\). The ratio \((H(x)-T(x))/x\) is nonincreasing by concavity. Thus \(H-T\) changes sign at most once, from positive to negative, and its integral vanishes. It follows that \(\int_z^1H\diff\le\int_z^1T\diff\) for every \(z\). With \(w(x)=x/d-1\), for every \(z\in[d,1]\),
+\[
+ |K|\le \int_d^z w\diff+\int_z^1H\diff\le\int_d^z w\diff+\int_z^1T\diff .
+\]
+The secant-slope assertion also covers degenerate endpoint sections: if a tail integral were positive, the mean-zero integral would give a negative value to its left and a positive value to its right, contradicting the secant ordering. Choose the crossing of \(w,T\), or \(z=1\) if \(w\le T\) throughout. Since both are affine and \(w(d)<T(d)\), this gives the upper bound \(\int_d^1\min(w,T)\diff\). This tail comparison is the step that permits a straight-sided, symmetric replacement.
+
+\newpage
+\head{4 \quad Optimize the comparison pentagon}
+Write \(T(x)=1+(b-1)x\), \(b\ge0\). For \(b>0\), take the trapezoid \(0\le x\le1,\ |y|\le T(x)/2\). Replace its left side by the two segments meeting at \((d,0)\). Its inward half-planes give exactly the kernel slices of width \(\min(T(x),x/d-1)\) for \(x\ge d\), and zero area to the left. Hence the previous upper bound is realized as a directional score:
+\[
+ (1+d)G,\qquad
+ G=\frac{\int_d^1\min(T(x),x/d-1)\diff}{(1+b-d)/2}.
+\]
+The formula extends to \(b=0\) by continuity. It includes changes of kernel geometry.
+
+\smallhead{Two chambers.}
+If \(d(1+b)\ge1\), then \(w\le T\) on \([d,1]\) and \(2|K|=(1-d)^2/d\). The numerator is fixed at fixed \(d\), while \(1+b-d\) increases in \(b\). This chamber is bounded by its value at \(d(1+b)=1\).
+
+If \(d(1+b)\le1\), put \(s=T(d)=1-d+bd\). Then \(1-d\le s\le2(1-d)\), and the crossing is at \(x_*=2d/(2-s)\). The area between the lines \(T,w\) on \([0,x_*]\) equals \(x_*\), since their initial difference is 2. Also \(\int_0^d w\diff=-d/2\). Therefore \(|K|=(1+b)/2-x_*+d/2\), and
+\[
+ 1-G=\frac{2(x_*-d)}{1+b-d}
+     =\frac{2d^2s}{(2-s)(s-(1-d)^2)} .
+\]
+To minimize this loss, maximize the denominator divided by \(s\). It is
+\[
+ 2+(1-d)^2-s-\frac{2(1-d)^2}{s}
+ \le (\sqrt{2}-1+d)^2 .
+\]
+Equality in arithmetic--geometric mean occurs at \(s=\sqrt2(1-d)\), inside the allowed interval. Thus the optimal far-side width is \(b=c(1-d)/d\), \(c=\sqrt2-1\), and the exact directional optimum at depth \(d\) is
+\[
+ f(d)=(1+d)\left(1-\frac{2d^2}{(c+d)^2}\right).
+\]
+The numerator of \(f'(d)\), with denominator \((c+d)^3\), is \(c^3-(4c-3c^2)d-3cd^2-d^3\). It decreases strictly from a positive to a negative value on \([0,1]\). Its unique zero \(d_*\) is the global maximizer, including both endpoint limits.
+
+\fig{figures/optimum.png}{.86}
+\smallhead{Sharpness and strict nonattainment.}
+Use \(d=d_*\simeq0.058345904\) and \(b=c(1-d_*)/d_*\simeq6.685060496\). Compress \(y\) by positive factors tending to zero. Every member has five distinct vertices and positive area; their scores approach \(f(d_*)\). For any genuine triangular notch, choose \(u\) perpendicular to the segment from \(P\) to the midpoint of \(AB\). The tip projects strictly between its neighbors, and does so on an open arc of directions. On that arc \(\Phi_u=G\le1<M_5\); the angular average has strictly positive weight there. Every fixed pentagon therefore scores strictly below \(M_5\).
+
+\newpage
+\head{5 \quad Checks, sources and scope}
+\smallhead{Degeneracies.}
+A kernel of zero area contributes zero. The two triangular-hull arguments discard only vertex slices of zero planar measure. Straight boundary vertices can be removed without changing any quantity: a convex figure still scores one, and a concave quadrilateral is the triangular-hull case with one insertion (a straight subdivision on another side gives the same argument). For positive-area simple polygons with ordinary distinct vertices, the half-plane description also makes kernel area continuous under small vertex perturbations: off the limiting supporting lines, membership eventually stabilizes and dominated convergence applies on a common bounded box. Collapsed limiting figures need no quotient assigned to them. The bound holds term by term along every admissible sequence.
+
+\smallhead{Known, as of 30 November 2026.}
+Nakano asked for the optimal constant over polygons of unrestricted vertex count. Baker proved an area-deficit theorem. Section 9 of that paper gave a separate roadmap, listing exact one-notch optimization (K1-SEMIALG) and the upper comparison for all pentagons (PENTAGON-MAX). Its \(503\)-gon certificate above \(1.06107423573065456901\) concerns the unrestricted problem. Searches of arXiv, citing records, repository history, issues, pull requests and the listed fork found no earlier solution of the five-vertex problem. The source ledger records the search limits. \href{https://arxiv.org/html/2606.05052v2#S7}{Nakano §7}; \href{https://arxiv.org/html/2608.25057#S9}{Baker §9}; \href{https://github.com/SilverAsh7/p5-kernel-deficit-lean}{Lean repository}.
+
+\smallhead{Reproduction boundary.}
+The paper reports a search including \(k=1\). Its public supplement contains the 403-gon and two 503-gon certificates and omits the \(k=1\) coordinates and search code. The present calculation gives the family explicitly and independently reproduces Nakano's pentagon. The public companion package rebuilds Baker's area theorem and checks the all-pentagon result with Lean 4.33.0. The declaration \texttt{Pentagon.pentagon\_optimum} proves both strictness for every admissible pentagon and the existence of ordinary Euclidean pentagons within every positive tolerance. The library also proves \texttt{Pentagon.supremum\_eq} and \texttt{Pentagon.nonattainment}. Its audited dependencies are propositional extensionality, classical choice and the quotient soundness axiom. The mathematical drafting, experiments, formalization, and adversarial passes used GPT-6.2 Astra through OpenAI Codex. Gustavo Zerme\~no selected and directed the research and prepared its release. The broader research project credits GPT-6.2 Astra and Fable 5.2; this result records Astra assistance and does not attribute an undocumented proof contribution to Fable. The reviews are AI reviews; there has been no external peer review. \href{https://doi.org/10.5281/zenodo.22099578}{Frozen deposit}; \href{https://github.com/SilverAsh7/p5-kernel-deficit-lean/tree/e62a622ed1ff1a70f4a10a860b4088ee35ee6b68}{pinned source}.
+
+\smallhead{Exact controls.}
+A rational near-optimizer has vertices \((0,-1),(1,-20/3),(1,20/3),(0,1),(7/120,0)\). Exact clipping gives \(G=213327/220033\) and \(\Phi_x=9030843/8801320\). After multiplying all ordinates by \(10^{-10}\), exact rational length enclosures give \(R>1.0260782472\) for this single positive-area pentagon. A separate script enumerated 11,352 simple triangular-hull cycles in general position on the specified \(1/12\)-grid, including equal counts with one and two reflex vertices. Each satisfied \(\max_u\Phi_u\le1\).
+
+\smallhead{Experimental.}
+A seeded unrestricted-coordinate search evaluated all cyclic orders of each of 1,500 point clouds. It found 1,288 triangular-, 3,764 quadrilateral- and 398 pentagonal-hull simple cycles. Local optimization from the nonconvex samples gave \(1.026078394963967\) on a quadrilateral hull. Finite sampling supplies no global upper bound. Trying to compare the section lengths \(H\le T\) pointwise also fails (see the crossing curves on page 4); the integrated tail inequality supplies exactly the comparison the proof uses.
+
+\smallhead{Remaining scope.}
+The two bounds meet for simple pentagons of positive area. The formal proof covers either orientation and every forward straight subdivision permitted by the five-vertex definition. The unrestricted-polygon optimum and a classification of all sequences approaching the pentagonal supremum are separate questions. The public README maps the written proof to the declarations, commands, proof dependencies and source search.
+\end{document}
