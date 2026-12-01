@@ -7,6 +7,7 @@ counterexamples, and reproducible formal verification.
 
 | Result | Conclusion | Verification |
 | --- | --- | --- |
+| [Nakano’s kernel-to-perimeter constant](results/nakano-perimeter/) | Exact unrestricted supremum 1.06140974539249220602… for all positive-area simple polygons | Lean proof of the universal inequality and sharpness, with pinned dependencies and reproduction commands |
 | [Pentagon visibility-to-perimeter ratio](results/pentagon-visibility/) | Exact supremum 1.02607839496396672081… for simple pentagons; never attained | Lean proof, pinned dependencies, and reproduction script |
 
 Each result states the original question, exact conclusion, prior work,

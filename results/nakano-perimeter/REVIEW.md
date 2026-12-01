@@ -1,0 +1,7 @@
+# Scope of independent review
+
+A fresh AI reviewer reconstructed the relationship between positive-area Jordan polygons, their closed every-point kernels and Euclidean perimeter, the directional-to-original implication, fixed-tip-count comparison, physical chord estimates, recurring closed cells and the candidate root. A separately written decoder recovered 236 rows, 50,087 terminal cells and maximum split depth 29 from the actual Lean numerical declarations. The canonical list of leaf regions and six-bin witnesses had SHA-256
+
+    1b332160761efef099357b62a2dded87469371709680e2b616d30413243d2004.
+
+The review distinguished a derivative for a fixed normalized profile from an unneeded differentiability assumption on a family of maximizers. It also checked that the small-seam exclusion is applied only after the stationary limit gives the needed price upper bound. Both points have been made explicit in the manuscript. Independent rational tests checked the example figure's actual kernel and all three occupied slice intervals. The reviewer then ran two independent original-variable corollaries against the actual closed theorem, compared all 676 frozen sources to the checked project and inspected the printed types, definitions and four transitive axiom lists. This was an independent AI reconstruction. External human peer review has not been performed. [Verification record](VERIFICATION.md)

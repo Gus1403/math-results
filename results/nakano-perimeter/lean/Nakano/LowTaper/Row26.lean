@@ -1,0 +1,147 @@
+import Nakano.LowTaper.Splitting
+namespace Nakano.LowTaper.Row26
+open IntervalCertificate
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+private theorem block2 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (15307/20000) (0/1) (1/2) (5307/5000) (2/1)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block3 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (0/1) (1/2) (5307/5000) (2/1)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block1 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (1/1) (0/1) (1/2) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (5307/10000) (15307/20000) (0/1) (1/2) (5307/5000) (2/1)) (cell (13/29) (27/59) (15307/20000) (1/1) (0/1) (1/2) (5307/5000) (2/1)) 1
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block2
+  · exact block3
+
+private theorem block8 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (25921/40000) (1/2) (3/4) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block10 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (25921/40000) (15307/20000) (1/2) (5/8) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block12 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (25921/40000) (15307/20000) (5/8) (3/4) (5307/5000) (25921/20000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block13 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (25921/40000) (15307/20000) (5/8) (3/4) (25921/20000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block11 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (25921/40000) (15307/20000) (5/8) (3/4) (5307/5000) (15307/10000)) := by
+  apply join _ _ (cell (13/29) (27/59) (25921/40000) (15307/20000) (5/8) (3/4) (5307/5000) (25921/20000)) (cell (13/29) (27/59) (25921/40000) (15307/20000) (5/8) (3/4) (25921/20000) (15307/10000)) 3
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block12
+  · exact block13
+
+private theorem block9 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (25921/40000) (15307/20000) (1/2) (3/4) (5307/5000) (15307/10000)) := by
+  apply join _ _ (cell (13/29) (27/59) (25921/40000) (15307/20000) (1/2) (5/8) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (25921/40000) (15307/20000) (5/8) (3/4) (5307/5000) (15307/10000)) 2
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block10
+  · exact block11
+
+private theorem block7 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (3/4) (5307/5000) (15307/10000)) := by
+  apply join _ _ (cell (13/29) (27/59) (5307/10000) (25921/40000) (1/2) (3/4) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (25921/40000) (15307/20000) (1/2) (3/4) (5307/5000) (15307/10000)) 1
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block8
+  · exact block9
+
+private theorem block14 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (3/4) (15307/10000) (2/1)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block6 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (3/4) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (3/4) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (3/4) (15307/10000) (2/1)) 3
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block7
+  · exact block14
+
+private theorem block15 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (15307/20000) (3/4) (1/1) (5307/5000) (2/1)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block5 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (1/1) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (3/4) (5307/5000) (2/1)) (cell (13/29) (27/59) (5307/10000) (15307/20000) (3/4) (1/1) (5307/5000) (2/1)) 2
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block6
+  · exact block15
+
+private theorem block20 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (35307/40000) (1/2) (5/8) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block21 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (35307/40000) (5/8) (3/4) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block19 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (35307/40000) (1/2) (3/4) (5307/5000) (15307/10000)) := by
+  apply join _ _ (cell (13/29) (27/59) (15307/20000) (35307/40000) (1/2) (5/8) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (15307/20000) (35307/40000) (5/8) (3/4) (5307/5000) (15307/10000)) 2
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block20
+  · exact block21
+
+private theorem block22 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (35307/40000) (1/1) (1/2) (3/4) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block18 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (3/4) (5307/5000) (15307/10000)) := by
+  apply join _ _ (cell (13/29) (27/59) (15307/20000) (35307/40000) (1/2) (3/4) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (35307/40000) (1/1) (1/2) (3/4) (5307/5000) (15307/10000)) 1
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block19
+  · exact block22
+
+private theorem block23 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (3/4) (15307/10000) (2/1)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block17 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (3/4) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (3/4) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (3/4) (15307/10000) (2/1)) 3
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block18
+  · exact block23
+
+private theorem block27 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (35307/40000) (3/4) (7/8) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block28 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (35307/40000) (7/8) (1/1) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block26 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (35307/40000) (3/4) (1/1) (5307/5000) (15307/10000)) := by
+  apply join _ _ (cell (13/29) (27/59) (15307/20000) (35307/40000) (3/4) (7/8) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (15307/20000) (35307/40000) (7/8) (1/1) (5307/5000) (15307/10000)) 2
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block27
+  · exact block28
+
+private theorem block29 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (35307/40000) (1/1) (3/4) (1/1) (5307/5000) (15307/10000)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block25 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (3/4) (1/1) (5307/5000) (15307/10000)) := by
+  apply join _ _ (cell (13/29) (27/59) (15307/20000) (35307/40000) (3/4) (1/1) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (35307/40000) (1/1) (3/4) (1/1) (5307/5000) (15307/10000)) 1
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block26
+  · exact block29
+
+private theorem block30 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (3/4) (1/1) (15307/10000) (2/1)) := certified _ 96 chooseAxis _ (by decide +kernel)
+
+private theorem block24 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (3/4) (1/1) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (15307/20000) (1/1) (3/4) (1/1) (5307/5000) (15307/10000)) (cell (13/29) (27/59) (15307/20000) (1/1) (3/4) (1/1) (15307/10000) (2/1)) 3
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block25
+  · exact block30
+
+private theorem block16 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (1/1) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (3/4) (5307/5000) (2/1)) (cell (13/29) (27/59) (15307/20000) (1/1) (3/4) (1/1) (5307/5000) (2/1)) 2
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block17
+  · exact block24
+
+private theorem block4 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (1/1) (1/2) (1/1) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (5307/10000) (15307/20000) (1/2) (1/1) (5307/5000) (2/1)) (cell (13/29) (27/59) (15307/20000) (1/1) (1/2) (1/1) (5307/5000) (2/1)) 1
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block5
+  · exact block16
+
+private theorem block0 : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (1/1) (0/1) (1/1) (5307/5000) (2/1)) := by
+  apply join _ _ (cell (13/29) (27/59) (5307/10000) (1/1) (0/1) (1/2) (5307/5000) (2/1)) (cell (13/29) (27/59) (5307/10000) (1/1) (1/2) (1/1) (5307/5000) (2/1)) 2
+  · funext i;fin_cases i <;> decide +kernel
+  · funext i;fin_cases i <;> decide +kernel
+  · exact block1
+  · exact block4
+
+theorem exclusion : Excludes (2641926237/2500000000) (cell (13/29) (27/59) (5307/10000) (1/1) (0/1) (1/1) (5307/5000) (2/1)) := block0
+
+#print axioms exclusion
+end Nakano.LowTaper.Row26

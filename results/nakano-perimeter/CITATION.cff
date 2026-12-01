@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and the versioned proof package."
+title: "The sharp kernel-to-perimeter inequality for simple polygons"
+type: software
+authors:
+  - family-names: "Zermeño"
+    given-names: "Gustavo"
+version: "1.0.0"
+date-released: 2026-12-01
+url: "https://github.com/Gus1403/math-results/releases/tag/nakano-v1.0.0"
+abstract: "The exact sharp constant for the visibility-kernel area fraction times the Euclidean polygon-to-hull perimeter ratio, over all positive-area simple polygons, with a complete Lean formalization. The contribution statement records AI assistance."

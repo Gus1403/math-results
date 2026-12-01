@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\hypersetup{pdftitle={The sharp kernel-to-perimeter inequality for simple polygons},pdfauthor={Gustavo Zermeño}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\area}[1]{\lvert #1\rvert}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{The sharp kernel-to-perimeter inequality\\for simple polygons}
+\author{Gustavo Zermeño}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive-area simple polygonal region \(F\), its kernel \(K(F)\) consists of the points that see every point of \(F\). We determine the least \(\alpha\) such that \(\area{K(F)}\per(F)\leq\alpha\,\area{F}\per(\conv F)\) for all such \(F\).
+The constant is an elementary expression at the unique root of two equations in a specified rational rectangle, approximately \(1.061409745392492206021709675068\).
+Anisotropic compression and a sequence of finite cap unions give sharpness.
+For the reverse inequality we compare arbitrary finite sets of tips with a
+reference segment. A chordwise area inequality and the first variation of a
+seam at a fixed tip-count supremum control the loss from gaps. The proof
+uses interval certificates associated with scalar bounds on actual polygons.
+\end{abstract}
+
+\section{Problem and value}
+
+All regions include their boundary. Area is planar Lebesgue measure and perimeter is ordinary Euclidean boundary length. Write
+\[
+ K(F)=\{x\in F:[x,y]\subset F\text{ for every }y\in F\},\qquad
+ Q(F)=\frac{\area{K(F)}}{\area F}\frac{\per F}{\per(\conv F)}.
+\]
+Nakano \cite[\S7]{nakano} asked for the exact value of \(\alpha^*=\sup_F Q(F)\) over all simple polygons, with any number of sides. In his notation \(Q=G/P\). His pentagon gives \(Q=186/185\) and a compression limit of \(1612/1575\); the sharp pentagon supremum is approximately \(1.02607839496\) \cite{pentagon}. The area bounds \(G\le E\) of Nakano and \(G\le E/(2-E)\) of Baker concern \(E=\area{F}/\area{\conv F}\). Baker \cite[\S9]{baker} certified a 503-vertex directional score above \(1.06107423573065456901\) and predicted a comb-family limit near \(1.0614097453924\). On 27 November 2026, Qingsha and collaborators \cite{qingsha} proved \(1.06140974539245947692<\alpha^*\le47/40\) and developed the one-sided, optical and dense-profile reductions used here. Theorem~\ref{thm:main} resolves the open unrestricted perimeter question.
+
+The following formulas specify a real number independently of polygonal optimization. For
+\[
+ (z,d)\in[0.26989,0.26996]\times[-0.5373,-0.5362],
+\]
+put \(\nu=2\arctan z\), \(H=\sqrt2\cos\nu\), \(L_0=\sqrt2\sin\nu\),
+\(a=(H-L_0)/2\), \(b_0=(H+L_0)/2\), and \(q=2-d^2\). Define
+\begin{align*}
+ U&=\frac{2}{\sqrt q}\operatorname{artanh}
+       \left(z\sqrt{\frac{\sqrt2-d}{\sqrt2+d}}\right),
+ &V&=\frac{L_0/(d+H)-dU}{q},\\
+ I_0&=\nu-2dU+(d^2-1)V,& I_1&=U-dV,& I_2&=L_0-d\nu+(d^2-1)U.
+\end{align*}
+Let \(\lambda=2/I_0\), \(r_0=1/a-\lambda I_1\),
+\(S=r_0 I_2\), \(\psi=r_0^2 b_0^2\), and
+\[
+ E=\frac{\lambda-2+\sqrt{(\lambda-2)^2+4(2\lambda S-\psi)}}{2}.
+\]
+\begin{theorem}\label{thm:main}
+In this rectangle there is exactly one solution of
+\begin{equation}\label{eq:roots}
+ I_0=a\left(I_1+\frac1{d+H}\right),\qquad
+ E+2-\lambda-\frac{3\psi}{E}-\frac{4\psi}{E^2}=0 .
+\end{equation}
+At that solution the unrestricted supremum is
+\[
+ \alpha^*=\sup_F Q(F)=\beta:=\frac{\lambda(1+S/E)^2}{2+E}.
+\]
+In particular
+\[
+ 1.06140974539249220602170967506723
+ \ \le\ \alpha^*\ \le\
+ 1.06140974539249220602170967506891 .
+\]
+\end{theorem}
+The proof gives \(Q(F)\le\beta\) for every positive-area simple polygon. For each \(c<\beta\) a finite simple polygon has \(Q(F)>c\). Whether any finite polygon attains \(\beta\) remains open.
+
+\section{Projection and reduction to a one-sided polygon}
+
+Let \(u\) be a unit vector and \(v_i\) the cyclically ordered vertices. Define
+\(V_u(F)=\sum_i|\langle u,v_{i+1}-v_i\rangle|\) and \(W_u(F)=\max_{x\in F}\langle u,x\rangle-\min_{x\in F}\langle u,x\rangle\).
+On an angular half-circle the integrals of \(V_u(F)\) and \(2W_u(F)\) are respectively \(2\per(F)\) and \(2\per(\conv F)\). The second formula follows by applying the first to the convex hull, whose directed projection has total variation twice its width. Thus \(Q(F)\) is a positive weighted average of the directional scores
+\[
+ \frac{\area{K(F)}}{\area F}\frac{V_u(F)}{2W_u(F)}.
+\]
+Conversely, contracting the coordinate perpendicular to \(u\) by a strictly positive factor preserves simplicity and the kernel area fraction. As the factor decreases to zero, the two perimeter sums converge to \(V_u(F)\) and \(2W_u(F)\). Width is positive for every direction of a positive-area polygon. This proves equality of the Euclidean and directional suprema. At a regular abscissa \(x\), the horizontal half-variation counts the components of the vertical slice after integration in \(x\). Indeed each transverse boundary hit contributes one unit to the edge coarea sum and each slice interval has two ends. The finitely many abscissas of vertices have zero measure.
+
+Rotate the chosen direction to horizontal. A cap with seed \(K\) and tip \(y\) is \(\conv(K\cup\{y\})\). We use compact convex polygonal seeds with positive area. Every seed point sees the whole union of its caps. The seed can be strictly smaller than the every-point kernel of that union, so replacing the latter by a seed requires care. For the upper bound start with the actual kernel and use the one-sided reduction. For the lower bound use any guarded seed and its area as a conservative lower estimate.
+
+Here is the threshold formulation of the reduction \cite{qingsha}. For any threshold \(c\ge1\) violated by an original polygon, there is a one-sided cap union violating the directional bound with seed area in its numerator. Cut at a kernel guard and compare the two sides. On a violating side approximate the clipped kernel from inside by a polygonal seed containing the cut guard, with area loss smaller than the strict score margin. Use the vertices that are local maxima of horizontal coordinate as tips. Their caps stay inside the retained region. To the right of the guard every regular slice component contains a marker from one of these caps. Because the new region is contained in the old one, markers in distinct components remain separated. Its horizontal variation is therefore at least the retained variation, while its area can only decrease. Prune tips on the seed's extreme vertical line; they add no horizontal variation. Continue the two outer support lines to the left edge and add their two intersections there to the seed. The added corner area is accounted for in both numerator and denominator, and this completion fills the cross-sections over the seed. The precise exceptional cases and preservation of the threshold are established in the \code{OneSideReduction}, \code{CornerCompletion}, and \code{FrameReduction} components of the proof. This construction places no collinearity condition on the remaining tips.
+
+A shear followed by horizontal and vertical rescaling puts the occupied region \(F\) inside the trapezoid
+\[
+ \T_L=\{(x,y):0\le x\le1,\ |y|\le H_L(x)\},\qquad H_L(x)=L+(1-L)x .
+\]
+The seed projects onto \([0,b]\), contains the seam at \(x=0\), and \(F\) fills the whole trapezoid over \(0\le x\le b\). Every tip is to the right of the seed, at least one has abscissa 1, and each outer slope has a tip. Shear leaves the horizontal coordinate unchanged. The two scalings preserve horizontal half-variation divided by width and the area ratio. With width normalized to 1, write \(J=V_{(1,0)}(F)/2\); the directional seed score is \(T=\area K\,J/\area F\).
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.88\linewidth]{figures/chords.pdf}
+\caption{An asymmetric seven-vertex region and its every-point kernel. The green segment is a chord in the seed projection. Farther right, the three orange intervals all contribute to the slice component count.}
+\end{figure}
+
+\section{The full-tip reference and the lower bound}
+
+For a fixed seed, the full-tip reference allows a dense set of tips on \(x=1\) between heights \(-1\) and \(1\). The reference area tends to \(C=1+L\). Let \(\Delta_K(t)\) be the range of slopes \((t-y)/(1-x)\) over \((x,y)\in K\). The seed is strictly left of the tip line. The reference half-variation is \(J_0=1+\int_{-1}^{1}1/\Delta_K(t)\,dt\). This formula counts the variation supplied by each neighboring pair of tips. It describes a limit of polygonal variations; the perimeter of the filled trapezoid alone would lose it.
+
+Center the vertical chords of the seed for the reference upper bound. This preserves each chord length and its area. For fixed aperture threshold, the inequalities defining admissible observation heights are intervals indexed by pairs of chords. Centering these intervals maximizes the length of their common intersection with \([-1,1]\); integration in the threshold yields the reciprocal-aperture comparison. Asymmetry is retained in the actual finite-body comparison of the next sections.
+
+Let \(E=L-1>0\). For the centered reference the upper supporting ordinate has the form \(u(t)=E+\int_t^1 r(s)\,ds\) with \(r\) nonincreasing, \(1\le r\le u(-1)\). Put \(h=r/E\), \(w_t(s)={\bf1}_{s\ge t}+{\bf1}_{s\ge -t}\), and, on \([-1,1]\), define
+\[
+ U_h=1+\int h,\quad B_h(t)=2+\int w_t h,\quad
+ D_h=\int h^{-1}-U_h^{-1},\qquad S_h=\int B_h^{-1}.
+\]
+The supporting ceiling gives \(\area K\le C-D_h/E\); the reference variation is bounded by \(1+S_h/E\). An arbitrary support competitor need only satisfy the positivity and integrability used below.
+
+\begin{lemma}[Harmonic calibration]\label{lem:cal}
+Suppose \(h_0=1/P>0\), \(\lambda>0\), and
+\[
+ P(s)^2=U_{h_0}^{-2}+2\lambda\int_{-1}^s B_{h_0}(t)^{-2}\,dt .
+\]
+Then \(\lambda S_h-D_h\le P(1)^2\) for every admissible \(h\), with equality for \(h_0\).
+\end{lemma}
+\begin{proof}
+Weighted Cauchy--Schwarz bounds \(U_h^{-1}\) by \((1+\int h_0^2/h)/U_{h_0}^2\), and bounds \(B_h(t)^{-1}\) by \((2+\int w_t h_0^2/h)/B_{h_0}(t)^2\). Add these estimates with weights \(1,\lambda\) and subtract \(\int 1/h\). Fubini, evenness of \(B_{h_0}\), and the displayed identity cancel the coefficient of \(1/h(s)\). The constant term is \(P(1)^2\). Both Cauchy--Schwarz inequalities are equalities at \(h_0\).
+\end{proof}
+
+Consequently \(\area K+\lambda J_0\le C+\lambda+\psi/E\), where \(\psi=P(1)^2\). The arithmetic--geometric mean gives the reference score ceiling
+\[
+ \frac{\area K\,J_0}{C}\le
+ \frac{(C+\lambda+\psi/E)^2}{4\lambda C}.
+\]
+If \(\area K=\lambda J_0\) and the harmonic inequality is sharp, this bound touches the calibrated score. To construct the calibration, use \(\theta_0=\pi/4-\nu\), \(\theta_0\le\theta\le\pi/2-\theta_0\). With \(s=\sin\theta,c=\cos\theta,D_\theta=d+s+c\), the moments of the theorem equal \(\int sc/D_\theta^2,\int c/D_\theta^2,\int sc/D_\theta\), respectively. Tangent half-angle substitution gives their elementary formulas. Set
+\[
+ t(\theta_0)=-1,\quad dt/d\theta=\lambda sc/D_\theta^2,\quad
+ P(t)=r_0\sin\theta .
+\]
+The total change of \(t\) is 2, and reflection in \(\pi/4\) sends \(t\) to \(-t\).
+The first equation in \eqref{eq:roots} gives \(B_{h_0}(t)=\lambda/(r_0D_\theta)\) at the left endpoint. Differentiation gives equality throughout. In particular \((P^2)'=2\lambda/B_{h_0}^2\), and the definition of \(E\) gives the touching condition. The admissible physical slope is \(r=E/P\).
+
+To locate the maximum it suffices to differentiate a frozen profile. At an interior maximum keep the normalized \(h_0\) at its maximizing value and vary only \(E\). Its score is bounded above by the calibrated score at every sufficiently nearby height, with equality at the chosen height. Thus the differentiable frozen score has a local maximum there. It also meets the differentiable harmonic envelope for the fixed \(\lambda,\psi\) from below. Their derivatives agree and vanish, giving the second equation in \eqref{eq:roots}. The interval proof establishes existence and uniqueness of the root, the maximum on the compatible branch, and a strict upper bound outside its height neighborhood. It uses a contraction on the root rectangle and rational enclosures of the elementary functions and their derivatives. For the remaining positive heights, harmonic upper certificates cover the complement below \(E=17\); at \(E\ge17\), \(1+1/E\le18/17\) suffices. Near \(E=0\) and for \(L\le1\) the separate secant bounds below avoid division by \(E\). The arithmetic proofs are in \code{BranchRoot}, \code{BranchDigits}, \code{HeightMaximum} and \code{PositiveReference}.
+
+To realize the lower bound use \(u(t)=E+\int_t^1r\) for the calibrated slope. In the trapezoid intersect all the half-planes \(|y|\le t+(1-x)u(t)\), for \(-1\le t\le1\). With \(z'=1-x\), integration of the affine derivative gives the lower half-height bound \(1+z'E-\int(1-z'r)_+\) and the endpoint provides a correction \((1-z'u(-1))_+\) where needed. Fubini and \(\int_0^1(1-z'a)_+\,dz'=1/(2a)\) for \(a\ge1\) give seed area at least \(C-\int 1/r+1/u(-1)\). Approximate this convex seed from inside by finite convex hulls containing the origin. Attach a finite mesh of tips \((1,t_i)\). Each such cap union is a simple polygon and every seed point guards it.
+
+For mesh spacing \(\delta_i=t_{i+1}-t_i\), the neighboring occupied slice markers are separated for depth
+\(\delta_i/[u(t_i)+u(-t_{i+1})]\) from the tip rail when the mesh is sufficiently fine. The two support bounds order the heights of all intervening caps, so each separator counts a different slice component. Integration and refinement give half-variation at least \(1+\int_{-1}^1 [u(t)+u(-t)]^{-1}\,dt\) in the limit. The area stays below \(C\). Substituting \(r=E/P\) gives the area factor \(\lambda(1+S/E)\) and variation factor \(1+S/E\). Positive anisotropic compressions then prove \(\alpha^*\ge\beta\). This argument allows either a larger actual kernel or a larger actual half-variation.
+
+\section{What gaps cost in an arbitrary completed polygon}
+
+Write \(D=\T_L\setminus F\). For each \(z=(x,y)\in D\), \(x>b\).
+Let its two rays supporting the seed have slopes \(p_-<p_+\).
+Translate one active contact vertex to the origin and the other to
+\((\delta,-h)\). Set \(v(s)=h+\delta s\). On a chamber for this pair,
+\[
+ X=\frac{v(p_+)}{p_+-p_-},\qquad Y=p_-X,\qquad
+ \rho=\frac1{v(p_-)}+\frac1{v(p_+)} .
+\]
+The two contact distances are positive in the forward region. The
+Jacobian from slope space is \(v(p_-)v(p_+)/(p_+-p_-)^3\).
+On each chamber \(\rho\) times this Jacobian equals
+\(\partial_{p_+}(-\partial_{p_-}X)\). Integrating between adjacent
+exposed tips or between a tip and the right rail gives the difference
+of their horizontal runs. Ordering tips by the two support slopes splits
+the missing region into such strips. Sum the primitive over all contacts
+and tips; interior boundary terms cancel. This proves the optical identity
+\begin{equation}\label{eq:opt}
+ J_0-J=\int_D \rho(z)\,dz.
+\end{equation}
+Shared support edges and tied contact vertices lie on boundaries of these
+finite chambers. Additivity uses pairwise disjoint interiors, and the
+corresponding lines have zero area. The finite proof also covers a first
+or last exposed tip strictly to the left of the rail. A symmetric seed is
+unnecessary. Details underlying \eqref{eq:opt} are given by the optical
+calculus of \cite{qingsha} and the \code{OpticalStaircase},
+\code{OpticalRectangle}, \code{OpticalRail} and \code{PhysicalMultiplier}
+proofs.
+
+For \(L>0\) use the scalars
+\[
+ p=\area K/L,\qquad A=\area F/L,\qquad w=1/L-1 .
+\]
+For every real multiplier \(a\), integration of
+\(1-aL\rho\le(1-aL\rho)_+\) over \(D\), followed by \eqref{eq:opt},
+gives the necessary condition
+\begin{equation}\label{eq:charge}
+ 1\le \frac{aJ_0-(a-p/T)J}{2+w}
+       +\frac1{1+L}\int_D(1-aL\rho)_+ .
+\end{equation}
+Indeed \(\area{\T_L}=1+L=L(2+w)\) and \(TA=pJ\). The first term
+can be bounded by a ceiling for the dense reference, while the last
+term measures where removing area has cost little horizontal variation.
+
+Let \(h(s)\) be the seed chord length at \(s\) divided by \(2L\).
+The greatest ratio \(Y=\max_{0\le s\le b}h(s)/(1-s)\) exists since
+the seed is compact and \(b<1\). Write \(v=1/Y\); the seam gives \(0<v\le1\).
+An actual maximizing chord joined to a rightmost tip protects, for every
+\(x>b\), an occupied interval of length \(2L(1-x)/v\). Its ordinate
+is free. When integrating an increasing even upper bound on the cost
+over a vertical slice, the greatest possible missing cost of a given
+available length is attained at the two ends. This is the point where
+a centered interval can bound an off-center one.
+
+\paragraph{Narrowing outer lines.}
+Suppose \(L\ge1\) and put \(e=1-1/L\). For \(2eb\ge1\), all missing
+points satisfy \(\rho\ge1/L\). Also \(J_0\le(1+L)/L\) by the seam
+aperture \(2L\). Thus \(J\le J_0-\area D/L\le J_0\area F/(1+L)\);
+the directional score is at most the dense reference ceiling \(\beta\).
+When \(2eb<1\), assume a score at least \(\tau_0=5307/5000\).
+The seam fan gives \(p\ge T\); the chord and the outer width bound
+\(p\le2b\), \(1-b\le v\), and
+\[
+ 2\int_0^c h(s)\,ds\le 2\int_0^c\min(1-es,(1-s)/v)\,ds,\quad 0\le c\le b.
+\]
+The centered reference aperture \(d(t)=\Delta(t)/L\) for \(0\le t\le1\)
+obeys \(d(t)\ge2/v\). Pairing the left chord and a chord at \(s\)
+also gives \(d(t)\ge1+[h(s)+st/L]/(1-s)\).
+Integration on a final subinterval of the seed projection supplies an
+affine lower bound on \(d(t)\) from the seed area. Reciprocal secants then
+bound the angular integral. Apply \eqref{eq:charge} with \(a=p/\tau_0\);
+use \(T\ge\tau_0\) and the protected interval for the remaining positive
+part. In the range \(1\le L\le19/10\) the resulting four-parameter
+inequalities exclude every remaining box by \(23{,}102\) leaves. The
+middle range up to \(18/7\) uses \(2{,}080\), and the high range
+\(1{,}303\). Shared endpoints are included. All box operations, the
+optical cost inequalities and their uses for an arbitrary seed occur in
+\code{Narrowing}, \code{LowTaper} and \code{MiddleTaper}. Hence for all
+narrowing frames \(T\le\beta\).
+
+\section{The stationary expanding limit}
+
+Suppose a polygon violates the proposed upper bound. Fix a finite \(m\)
+at least as large as the number of tips after one-sided reduction, and
+let \(M>\beta\) be the supremum of the one-sided directional score for
+at most \(m\) tips. This is finite by the elementary universal bound \(2\).
+Completion preserves the count. Choose completed polygons with
+\(T_i\to M\) and \(T_i>\beta\). The preceding narrowing bound allows us
+to take \(L_i<1\). Slices of \(m\) caps and the seed have at most \(m+1\)
+components, giving \(J_i\le m+1\). The core fills to \(b_i\); the chord
+and fan inequalities give \(b_i\ge\tau_0/2\) and a strictly positive
+lower bound on the physical seed area for fixed \(m\).
+Take scalar limits after passing to a subsequence. Denote unnormalized
+limiting areas by \(k,\mathcal A\).
+
+For fixed small \(t>0\) clip the strip \(0\le x<t\), regenerate the
+surviving caps and complete. The clipped seed loses at most
+\(2L_it+(1-L_i)t^2\), the removed polygon strip has exactly that area,
+and the horizontal width is \(1-t\). Comparing with \(M\) and passing
+to limits gives
+\[
+ [k-2Lt-(1-L)t^2](J-t)
+ \le M[\mathcal A-2Lt-(1-L)t^2](1-t).
+\]
+At \(t=0\), \(M\mathcal A=kJ\). The one-sided comparison gives
+\(2L(J-M)\ge k(J-1)>0\), hence \(L>0\).
+It is now possible to continue both outer lines a small distance to the
+left: adding the two seam corners to the seed and retaining the tips
+again gives a finite competitor. For negative \(t\) this proves the
+same polynomial inequality. Differentiation at zero yields
+\[
+ 2L(J-M)=k(J-1),\qquad
+ MA=pJ,\qquad M=p/2+(1-p/2)J,\qquad p<2 .
+\]
+The stationarity equations concern the common limiting scalars. They
+hold without existence of an extremizing finite polygon. In what follows
+write \(T=M\).
+
+The reference score \(pJ_0/(2+w)\) is at most
+\(D_1=1.03646738848532\) on \(1/3\le L\le1\) and at most \(D_2=1.01\)
+on \(0<L\le1/3\). For the latter bound, split the integral of the
+nonincreasing support density at zero, use Cauchy--Schwarz on both halves,
+then use the seam and the support secant to bound the reciprocal aperture.
+Homogenizing the two nonnegative mass variables and clearing positive
+denominators reduces the comparison to a polynomial with a finite
+Bernstein certificate. On \(1/3\le L\le1\) the fixed-density score is
+nondecreasing with \(L\), with the stated bound at \(L=1\). The
+\code{SmallHeight}, \code{DenseHeight} and \code{FrameReference} modules
+contain these inequalities. For this stationary sequence, \(p<2\) gives \(\area{K_i}<2L_i\) eventually. The tiny-seam estimate excludes \(L_i\le1/60\); the remaining estimates yield \(b_i\le0.989\) and \(v_i\ge1/6000\). The tiny-seam exclusion integrates the filled strip
+before bounding its missing cost; compactness of this remaining scalar
+domain gives a common subsequence along which \(J_0\) and \(v\) also
+converge. The raw finite-frame properties used here and the compact
+extraction are in \code{ExpandingThreshold} and \code{ExpandingCompact}.
+
+\begin{lemma}[A chord pays for the rest of the boundary]\label{lem:fan}
+For every chord abscissa \(0\le s\le b\) in an expanding frame,
+\[
+ A\ \ge\ (J-b)h(s)+b+(1+wb)s .
+\]
+Moreover \(A\ge 2b+wb^2+(1-b)^2/v\) and \(1-b\le v(1+wb)\).
+\end{lemma}
+\begin{proof}
+Use the chord midpoint as the vertex of the signed triangle fan of the
+counterclockwise boundary. Every directed edge has both chord endpoints
+in its inner half-plane. The determinant of that edge about the midpoint
+is at least \(Lh(s)\) times the absolute horizontal increment. The sum
+of the determinants is twice the area. For the left seam the determinant
+is exactly \(2Ls\). On the two outer lines above the filled prefix the
+sum is \(2bL(1+ws)\); their horizontal variation totals \(2b\).
+The remaining edges have total horizontal variation \(2(J-b)\).
+Division by \(2L\) gives the first inequality. Splitting edges at a seam
+or the end of the filled strip preserves determinants and the associated
+variation. Equivalently these contributions follow by excising the two
+triangular fans and integrating the remaining visible slices, which also
+handles zero-length chords. The filled prefix contributes \(2b+wb^2\) to
+\(A\); integration of the protected triangle gives the remaining
+\((1-b)^2/v\). At an abscissa \(s\) realizing \(Y\), \(1-s\le
+v(1+ws)\); monotonicity in \(s\) gives the last inequality.
+\end{proof}
+
+The scalar area estimate furnished by the lemma is particularly useful
+after passing to the limit. Indeed \(h(s)\le p/T\) follows from the
+ordinary determinant fan at that chord, \(h(s)\le 1+ws\) from the
+outer lines, and \(h(s)\le(1-s)/v\) from the maximal chord. Since \(J>b\),
+\[
+ p\le 2\int_0^b \min\left(\frac pT,1+ws,\frac{1-s}{v},
+                 \frac{A-b-(1+wb)s}{J-b}\right)ds .
+\]
+The integrand on this true interval is nonnegative. It is the minimum
+of four affine functions. Expressing their coefficients by the limiting
+parameters makes this integral continuous, including its moving endpoint.
+This proves the same scalar inequality on the stationary sequence without
+postulating convergence of its chord functions.
+
+\section{Verification of the expanding comparison}
+
+For clarity we describe how a terminal calculation gives a universal
+contradiction. The accompanying executable definition \code{Cert.check}
+specifies all constants, cut positions, roundings and comparisons. Let
+\([e,E_1],[l,B],[v_-,V],[k,K]\) contain \(w,b,v,p\), respectively. The
+letters in this section denote box endpoints. Keep the original box for
+the measurement of optical cost. If a closed box is visited infinitely often,
+its coordinate bounds also hold at the limit. When a box is split, the
+union of its two closed children covers it, so at least one child recurs.
+This argument chooses one common subsequence for all coordinates,
+including at a face shared by two cells.
+
+\paragraph{Reference ceiling and contraction.}
+The protected-area lemma improves the lower endpoints to
+\[
+ l'=\max\!\left(l,\frac{1-V}{1+E_1 V}\right),\quad
+ v'=\max\!\left(v_-,\frac{1-B}{1+E_1 B}\right),\quad
+ A_0=2l'+e(l')^2+(1-B)^2/V .
+\]
+Use a ceiling \(H_0\ge J_0\ge J\). One available ceiling is
+\(1+(1+E_1)V\). Another follows from
+\(d(t)\ge1+(1+e)lt/(1-l)\), using its reciprocal after it meets \(V/2\).
+Splitting \([0,1]\) into six intervals allows further affine lower supports.
+For each \(c=nl/8\), \(n=2,4,5,6,7\), the region \(0\le s\le c\)
+has normalized seed area at most
+\(P_c=2\int_0^c\min(K/\tau_0,1+E_1s,(1-s)/v_-)\,ds\).
+The implementation may use its weaker wing and constant caps when
+\(v_-=0\) or \(E_1=0\). An affine lower support of \(d(t)\) has intercept
+\(1+(k-P_c)/[(1-c)^2-(1-B)^2]\) and slope
+\((1+e)(l^2-c^2)/[(1-c)^2-(1-B)^2]\), with the sign handling justified
+by the physical integrated support inequalities. Where a support is positive
+at both endpoints, its reciprocal is convex and its secant trapezoid
+bounds the integral above. We take the best such upper bound on each
+subinterval and also use \(J_0\le D(2+E_1)/k\), with \(D=D_1\) or \(D_2\).
+
+Take a rational \(1<\sigma_0\le\tau_0\). From \(TA=pJ\) and stationarity
+we get \(p\ge\sigma_0 A_0/H_0\) and \(p\le2-2(\sigma_0-1)/(H_0-1)\).
+Tighten \(k,K\) cumulatively. If \(T\ge\sigma\), set \(m=K/\sigma\).
+In the chord integral the fan line is at most the box majorant
+\[
+ m+\frac{B(m-1)-(1+el')s}{H_0-l'} .
+\]
+Indeed \(A\le mJ\), and \(h(s)\le m\) permits replacement of \(J-b\)
+by the larger \(H_0-l'\) in the product with \(m-h(s)\).
+The guaranteed nonnegative part extends at most to
+\[
+ c_0=\min\!\left(B,\frac{m(H_0-l')+B(m-1)}{1+el'}\right).
+\]
+This endpoint contains the true projection. Integrate to \(c_0\) the minimum of the constant, wing, cone (if \(v'>0\)), and fan majorants. On each of eight equal subintervals its integral is at most its midpoint value times the length: take whichever affine majorant is active at the midpoint. This yields a new upper price, used twice. Outward dyadic rounding preserves all these implications.
+
+\paragraph{Six variation intervals.}
+With \(k<2\), stationarity yields \(J\ge j=1+2(\sigma_0-1)/(2-k)\).
+Partition \([j,H_0]\) into six closed intervals. If \(\ell\le J\le u\)
+on one such interval, then \(T\ge\sigma=
+\max(\sigma_0,1+(1-K/2)(\ell-1))\) using \(K\le2\); if \(\ell<1\),
+the initial floor suffices. The normalized area also satisfies
+\[
+ A=\frac{2pJ}{p+(2-p)J}
+ \le\frac{2Ku}{K+(2-K)u}.
+\]
+Thus \(K<\sigma\), a failed chord-integral bound with \(m=K/\sigma\)
+and \(H_0=u\), or a too-small area bound can already exclude the interval.
+
+\paragraph{The optical terminal tests.}
+To upper-bound the integral in \eqref{eq:charge}, split the normalized
+outer abscissa into ten intervals. The protected triangle excludes its
+occupied length from each section. For a coarse estimate of \(\rho^{-1}/L\)
+use contact abscissas at their extreme values in the outer-wing support
+bound. This gives \(1+wb+(|y|/L-w(x-b))_+/[1+2(x-b)/b]\).
+Its positive optical cost can be integrated by separating its flat and
+sloping portions, then using midpoint concavity of \(1-a/d\) for
+positive affine \(d\). A second estimate uses two contact bounds jointly
+with the maximal anchor-chord height; it divides the remaining vertical
+interval into four and clips each subinterval at the zero of the positive
+part. The detailed formulas in \code{ChargeQ.total} and
+\code{CoarseQ.total} are related by cast identities to
+\code{JointCharge.physical} and \code{CoarseCharge.physical}.
+These facts bound an integral on actual polygons for any positive
+fixed multiplier. The joint estimate uses \(w>0\), enforced at the raw
+lower endpoint. The coarse estimate also applies at \(w=0\).
+
+Write \(G(a)\) for the resulting cost ceiling. A trial multiplier \(a=p/\sigma\) gives
+\[
+ 1\le \min(D,KH_0/(2+e))/\sigma+G(a).
+\]
+For its integral use the raw lower price divided by \(\sigma\).
+For a fixed multiplier \(a=ck/\sigma\) with \(16c\in
+\{12,14,16,20,24,32\}\), put \(f=a-K/\sigma\). The necessary condition is
+\[
+ 1\le\frac{aH_0-f(\ell\,{\bf1}_{f\ge0}+u\,{\bf1}_{f<0})}{2+e}+G(a).
+\]
+These conclusions follow by substituting into \eqref{eq:charge},
+using \(p/T\le K/\sigma\), \(J\le J_0\), and the sign of \(f\).
+The finite polygon qualification for the cost bound is always
+\(T_i\ge\tau_0\). The stronger \(\sigma\) applies to the scalar limit
+after the cost comparison has been transported. At no point do we
+impose \(T_i\ge\sigma\) on each polygon.
+
+The 236 initial rows have \(i/4\le w\le(i+1)/4\), \(0\le i<236\).
+The phase split at \(w=2\) is taken on recurring polygons to keep the corresponding \(D\).
+Each accepted leaf excludes all six variation intervals, unless the
+whole price or chord range has already been excluded. For this calculation
+the dyadic tree has 50,087 leaves and maximum depth 29. The geometry
+provides the necessity of the tests for all admissible polygons. The
+arithmetic certificates prove strict inequalities over full boxes and
+cover all their shared faces. Thus a stationary sequence with \(M>\beta\)
+cannot exist. Together with the narrowing comparison this bounds each
+fixed-\(m\) supremum by \(\beta\). Taking the supremum over integers
+\(m\), and using the lower construction, proves Theorem~\ref{thm:main}.
+
+\section*{Appendix. The positive optical cost on one box}
+
+Here is the joint cost formula used by the arithmetic checker. The variables are
+the raw bounds \(e,E_1,l,B,V,k_{\rm r},K_{\rm r}\); \(\tau_0\)
+is fixed, and the cost multiplier in this appendix is \(a>0\).
+For abscissa cell \(i=0,\ldots,9\), put \(U=i/10\),
+\(U'=(i+1)/10\), \(X=B+(1-B)U'\), \(d=(1-B)U\), and
+\[
+ M_0=\min(1+E_1B,K_{\rm r}/\tau_0),\qquad
+ j=\min\{l,\max(0,(k_{\rm r}/\tau_0-1)/E_1)\}.
+\]
+This rule is used only if \(e>0\). Set
+\(\gamma(c,d)=\min(1,c/(c+2d))\) for \(c+2d>0\), and
+\(\gamma(0,0)=1\). A majorant for the scaled reciprocal density at
+normalized absolute height \(z\) is the convex piecewise-affine function
+\[
+ D_i(z)=\max\left\{
+ M_0,\quad 1+\gamma(B,d)(E_1X+z),\quad
+ M_0+\gamma(B-j,d)\big(E_1(X-j)+z\big)\right\}.
+\]
+The contact argument uses both the left seam and the two contact
+abscissas of the actual upper and lower support rays. If the first contact
+has smaller abscissa than the second, the section at the first contact
+contains the slice of the triangle formed by the latter vertex and the seam. The outer wing and
+the maximal chord then give two bounds for its height. Reflect across the
+horizontal axis for the reverse order. With the other contact fixed,
+the quotient is linear-fractional on each piece and has positive denominator.
+The actual switch is at \(j_* = \min\{b,(m-1)/w\}\), where \(m=(|K|/L)/\tau_0\) bounds every kernel half-chord in seam units. Checking the diagonal and the
+endpoints of both pieces, then rounding the switch downward to \(j\),
+gives the three terms above. The proof with ties and the outward endpoint
+substitutions is in \code{ChargeEnvelope}, \code{JointPhysicalRow} and
+\code{JointPhysicalGrid}.
+
+Let \(z_0=(1-X)/V\), \(z_4=1+E_1 X\) and
+\(\delta=(z_4-z_0)_+/4\). At \(z_h=z_0+h\delta\) put
+\(d_h=D_i(z_h)\). For consecutive nodes with \(d_{h+1}\le a\)
+the cost is zero. Otherwise set
+\[
+ f_h=
+ \begin{cases}(d_{h+1}-a)/(d_{h+1}-d_h),&d_h<a,\\1,&d_h\ge a,\end{cases}
+ \qquad m_h=\frac{\max(d_h,a)+d_{h+1}}2 .
+\]
+An upper sum for this abscissa is
+\(\sum_{h=0}^3\delta f_h(1-a/m_h)_+\).
+Convexity bounds \(D_i\) from above by its affine secant. The clipped
+active region of that secant has relative length \(f_h\). On it
+\(d\mapsto1-a/d\) is increasing and concave, so its value at the mean
+bounds its mean from above. Summing the ten abscissas and multiplying by
+\(2(1-l)/[10(2+e)]\) gives \(G(a)\).
+This explains the direction of both numerical integration estimates in the
+positive-part cost test. It also exhibits why a favorable charge evaluated
+only at grid nodes would be insufficient without the intervening inequalities.
+
+\section*{Proof objects and scope}
+The finite certificates, including the root and exterior-height arithmetic,
+are supplied as source expressions. Proposed rational subdivisions can be
+found using interval programs. The acceptance predicate and the split
+implications are expressed in Lean; no trust in the choice of subdivisions
+is mathematically required. The clean Lean build verifies
+\code{Nakano.perimeter\_constant} and \code{Nakano.perimeter\_constant\_enclosure}.
+
+The transitive axioms are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+Gustavo Zermeño selected the problem and specified the verification requirements. OpenAI's GPT-6.2 Astra developed the proof, formalized it in Lean and drafted the manuscript. The definition of the supremum, the root predicate and the proof receipts
+are provided separately. The results here address every-point visibility
+in closed simple polygonal regions in the Euclidean plane. No claim about
+the existence or nonexistence of a maximizing polygon is made.
+
+\begin{thebibliography}{9}
+\bibitem{nakano} M. Nakano, \emph{Sibley's Guard-Point Convexity Measure:
+A Perimeter Counterexample and a Dominance Bound}, arXiv:2606.05052v2 (2026).
+\href{https://arxiv.org/html/2606.05052v2}{Version 2}.
+\bibitem{baker} D. C. Baker, \emph{The Kernel Deficit Dominates Twice the Hull
+Deficit: A Sharp Strengthening of Nakano's Inequality}, arXiv:2608.25057 (2026).
+\href{https://arxiv.org/html/2608.25057v1}{Preprint};
+\href{https://github.com/SilverAsh7/p5-kernel-deficit-lean/tree/e62a622ed1ff1a70f4a10a860b4088ee35ee6b68}{companion formal library}.
+\bibitem{qingsha} Qingsha, GPT-6.2 Astra and GPT-6.2 Sol,
+\emph{New bounds for Nakano's polygon-kernel perimeter constant}, release v0.1.0
+(27 November 2026).
+\href{https://github.com/zqingsha-ovo/nakano-polygon-kernel-perimeter/releases/tag/v0.1.0}{Versioned release and proof guide}.
+\bibitem{pentagon} G. Zerme\~no, \emph{The sharp visibility-to-perimeter ratio
+for simple pentagons}, release pentagon-v1.0.0 (30 November 2026).
+\href{https://github.com/Gus1403/math-results/releases/tag/pentagon-v1.0.0}{Versioned release}.
+\end{thebibliography}
+\end{document}
